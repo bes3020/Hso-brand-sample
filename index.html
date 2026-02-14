@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSO D365 Finance & Operations</title>
+  <link rel="stylesheet" href="fluent-components.css">
+  <style>
+    /* ===== HSO Brand Token Overrides ===== */
+    :root {
+      /* Brand */
+      --colorBrandBackground: #079FC3;
+      --colorBrandBackgroundHover: #068AAB;
+      --colorBrandBackgroundPressed: #057693;
+      --colorBrandBackground2: #E6F5FA;
+      --colorBrandBackground2Hover: #D4EEF5;
+      --colorBrandBackground2Pressed: #B8E3EF;
+      --colorBrandForeground1: #079FC3;
+      --colorBrandForeground2: #068AAB;
+      --colorBrandForeground2Hover: #057693;
+      --colorBrandForeground2Pressed: #046A85;
+      --colorBrandForegroundLink: #079FC3;
+      --colorBrandForegroundLinkHover: #068AAB;
+      --colorBrandForegroundLinkPressed: #057693;
+      --colorBrandStroke1: #079FC3;
+      --colorBrandStroke1Hover: #068AAB;
+      --colorBrandStroke1Pressed: #057693;
+      --colorBrandStroke2: #7CCFE3;
+
+      /* Compound Brand */
+      --colorCompoundBrandForeground1: #079FC3;
+      --colorCompoundBrandBackground: #079FC3;
+      --colorCompoundBrandStroke: #079FC3;
+
+      /* Neutral Backgrounds */
+      --colorNeutralBackground1: #FFFFFF;
+      --colorNeutralBackground1Hover: #F5F7FB;
+      --colorNeutralBackground1Pressed: #EDF0F7;
+      --colorNeutralBackground2: #F5F7FB;
+      --colorNeutralBackground3: #EDF0F7;
+      --colorNeutralBackground3Hover: #EAEDF5;
+      --colorNeutralBackground3Pressed: #DBE0EA;
+      --colorNeutralBackground4: #EAEDF5;
+      --colorNeutralBackground4Hover: #F5F7FB;
+      --colorNeutralBackground4Pressed: #EDF0F7;
+      --colorNeutralBackground5: #545B6E;
+      --colorNeutralBackgroundDisabled: #EAEDF5;
+
+      /* Neutral Foregrounds */
+      --colorNeutralForeground1: #2D3039;
+      --colorNeutralForeground1Hover: #2D3039;
+      --colorNeutralForeground1Pressed: #1D1F27;
+      --colorNeutralForeground2: #545B6E;
+      --colorNeutralForeground2Hover: #2D3039;
+      --colorNeutralForeground2Pressed: #1D1F27;
+      --colorNeutralForeground3: #6B7185;
+      --colorNeutralForeground4: #A4AAB9;
+      --colorNeutralForegroundDisabled: #C2C7D3;
+      --colorNeutralForegroundOnBrand: #FFFFFF;
+
+      /* Neutral Strokes */
+      --colorNeutralStroke1: #C2C7D3;
+      --colorNeutralStroke1Hover: #A4AAB9;
+      --colorNeutralStroke1Pressed: #878EA1;
+      --colorNeutralStroke2: #DBE0EA;
+      --colorNeutralStroke3: #EAEDF5;
+      --colorNeutralStrokeAccessible: #878EA1;
+      --colorNeutralStrokeAccessibleHover: #6B7185;
+      --colorNeutralStrokeAccessiblePressed: #545B6E;
+      --colorNeutralStrokeDisabled: #DBE0EA;
+
+      /* Subtle */
+      --colorSubtleBackground: transparent;
+      --colorSubtleBackgroundHover: #EAEDF5;
+      --colorSubtleBackgroundPressed: #DBE0EA;
+      --colorSubtleBackgroundSelected: #E6F5FA;
+
+      /* Focus */
+      --colorStrokeFocus1: #FFFFFF;
+      --colorStrokeFocus2: #1D1F27;
+
+      /* Transparent */
+      --colorTransparentBackground: transparent;
+      --colorTransparentStroke: transparent;
+      --colorTransparentStrokeInteractive: transparent;
+
+      /* Semantic palettes */
+      --colorPaletteGreenBackground1: #E8F5EB;
+      --colorPaletteGreenBackground3: #28A745;
+      --colorPaletteGreenForeground1: #1B7A34;
+      --colorPaletteGreenForeground2: #1B7A34;
+      --colorPaletteGreenBorder2: #93D4A0;
+      --colorPaletteDarkOrangeBackground1: #FDF5E3;
+      --colorPaletteDarkOrangeBackground3: #E8A317;
+      --colorPaletteDarkOrangeForeground1: #9A6D0F;
+      --colorPaletteDarkOrangeForeground2: #9A6D0F;
+      --colorPaletteDarkOrangeBorder2: #F5D98A;
+      --colorPaletteRedBackground1: #FBEAEC;
+      --colorPaletteRedBackground3: #DC3545;
+      --colorPaletteRedForeground1: #B82837;
+      --colorPaletteRedForeground2: #B82837;
+      --colorPaletteRedBorder2: #F0A0A8;
+      --colorPaletteBlueBorderBackground1: #E6F5FA;
+      --colorPaletteBlueBorderBackground2: #079FC3;
+      --colorPaletteBlueBorderForeground2: #057693;
+      --colorPaletteBlueBorderBorder2: #7CCFE3;
+
+      /* Shadows — navy-tinted */
+      --shadow2: 0px 0.3px 0.9px rgba(0,57,95,0.04), 0px 1.6px 3.6px rgba(0,57,95,0.04);
+      --shadow4: 0px 0.6px 1.8px rgba(0,57,95,0.05), 0px 3.2px 7.2px rgba(0,57,95,0.05);
+      --shadow8: 0px 1.2px 3.6px rgba(0,57,95,0.06), 0px 6.4px 14.4px rgba(0,57,95,0.06);
+      --shadow16: 0px 2.4px 7.2px rgba(0,57,95,0.08), 0px 12.8px 28.8px rgba(0,57,95,0.08);
+
+      /* Gap-fill */
+      --colorNeutralForeground2Link: #545B6E;
+      --colorNeutralForeground2LinkHover: #2D3039;
+      --colorNeutralForeground2LinkPressed: #1D1F27;
+      --colorNeutralForegroundInvertedLink: #FFFFFF;
+      --fontSizeHero600: 24px;
+      --lineHeightHero600: 32px;
+    }
+
+    /* ===== App Shell Layout ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: var(--fontFamilyBase); }
+
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      background: #F5F7FB;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 260px;
+      background: #00395F;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.2s ease;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .sidebar-logo {
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .sidebar-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: #079FC3;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-logo-text {
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .sidebar-logo-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 0;
+    }
+
+    .sidebar-section-title {
+      padding: 16px 20px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .sidebar-item:hover {
+      background: #0D4D78;
+      color: #fff;
+    }
+
+    .sidebar-item.active {
+      border-left-color: #079FC3;
+      background: rgba(7,159,195,0.15);
+      color: #fff;
+    }
+
+    .sidebar-item-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .sidebar-item-text {
+      white-space: nowrap;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin: 8px 16px;
+    }
+
+    .sidebar-profile {
+      padding: 16px 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sidebar-profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #079FC3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-profile-info {
+      overflow: hidden;
+    }
+
+    .sidebar-profile-name {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .sidebar-profile-role {
+      color: rgba(255,255,255,0.5);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    /* ===== Main Area ===== */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      height: 48px;
+      background: #fff;
+      border-bottom: 1px solid #DBE0EA;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow2);
+    }
+
+    .top-bar-breadcrumb {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #6B7185;
+    }
+
+    .top-bar-breadcrumb a {
+      color: #6B7185;
+      text-decoration: none;
+    }
+
+    .top-bar-breadcrumb a:hover {
+      color: #079FC3;
+    }
+
+    .top-bar-breadcrumb .separator {
+      color: #A4AAB9;
+    }
+
+    .top-bar-breadcrumb .current {
+      color: #2D3039;
+      font-weight: 500;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .top-bar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--borderRadiusMedium);
+      border: none;
+      background: transparent;
+      color: #545B6E;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.1s;
+    }
+
+    .top-bar-btn:hover {
+      background: #EAEDF5;
+    }
+
+    .top-bar-btn .badge-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      background: #B82837;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    /* ===== Content Area ===== */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      background: #F5F7FB;
+    }
+
+    /* ===== Page-specific Styles ===== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Stats grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+
+    /* Dashboard rows */
+    .dash-row { display: flex; gap: 16px; margin-bottom: 16px; }
+    .dash-wide { flex: 1 1 0; min-width: 0; }
+    .dash-fixed { flex: 0 0 320px; }
+    .dash-third { flex: 1 1 0; min-width: 0; }
+
+    /* Activity feed */
+    .activity-list { list-style: none; margin: 0; padding: 0; }
+    .activity-list li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EAEDF5; font-size: 13px; color: #2D3039; }
+    .activity-list li:last-child { border-bottom: none; }
+    .activity-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .dot-green { background: #1B7A34; }
+    .dot-blue { background: #079FC3; }
+    .dot-orange { background: #E8792B; }
+    .dot-red { background: #B82837; }
+    .activity-time { color: #A4AAB9; font-size: 11px; margin-top: 2px; }
+
+    /* Chart placeholder */
+    .chart-placeholder {
+      height: 200px;
+      background: linear-gradient(135deg, #F5F7FB 0%, #EDF0F7 100%);
+      border-radius: var(--borderRadiusMedium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #A4AAB9;
+      font-size: 14px;
+      border: 1px dashed #DBE0EA;
+    }
+
+    /* Toolbar */
+    .toolbar { display: flex; align-items: center; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+    .toolbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+    /* Pagination */
+    .pagination { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid #EAEDF5; margin-top: 8px; font-size: 13px; color: #545B6E; }
+    .pagination-buttons { display: flex; gap: 4px; }
+    .pagination-btn { width: 32px; height: 32px; border-radius: var(--borderRadiusMedium); border: 1px solid #DBE0EA; background: #fff; color: #2D3039; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .pagination-btn.active { background: #079FC3; color: #fff; border-color: #079FC3; }
+    .pagination-btn:hover:not(.active) { background: #EAEDF5; }
+
+    /* Monospace amounts & codes */
+    .mono { font-family: var(--fontFamilyMonospace); }
+
+    /* Customer cards grid */
+    .customer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+    .customer-avatar { width: 48px; height: 48px; border-radius: 50%; background: #079FC3; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 18px; flex-shrink: 0; }
+    .customer-info { flex: 1; min-width: 0; }
+    .customer-name { font-weight: 600; font-size: 15px; color: #2D3039; }
+    .customer-id { font-family: var(--fontFamilyMonospace); font-size: 12px; color: #6B7185; margin-top: 2px; }
+    .customer-detail { font-size: 13px; color: #545B6E; margin-top: 6px; }
+    .customer-balance { font-family: var(--fontFamilyMonospace); font-weight: 600; }
+    .customer-row { display: flex; align-items: center; gap: 16px; padding: 16px; }
+
+    /* Form layout */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid .full-width { grid-column: 1 / -1; }
+    .form-section-title { font-size: 16px; font-weight: 600; color: #2D3039; margin: 24px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #EAEDF5; }
+    .form-section-title:first-child { margin-top: 0; }
+    .form-summary { display: flex; align-items: center; gap: 24px; padding: 16px; background: #EDF0F7; border-radius: var(--borderRadiusMedium); margin-top: 16px; }
+    .form-summary-item { display: flex; flex-direction: column; gap: 2px; }
+    .form-summary-label { font-size: 12px; color: #6B7185; }
+    .form-summary-value { font-family: var(--fontFamilyMonospace); font-size: 16px; font-weight: 600; color: #2D3039; }
+
+    /* Report cards grid */
+    .report-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .report-card-icon { width: 40px; height: 40px; border-radius: var(--borderRadiusLarge); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 12px; }
+
+    /* Settings layout */
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .settings-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #EAEDF5; }
+    .settings-row:last-child { border-bottom: none; }
+    .settings-row-text { flex: 1; }
+    .settings-row-label { font-size: 14px; font-weight: 500; color: #2D3039; }
+    .settings-row-desc { font-size: 12px; color: #6B7185; margin-top: 2px; }
+
+    /* Badge colors */
+    .badge-green { background: #E8F5EB; color: #1B7A34; }
+    .badge-yellow { background: #FDF5E3; color: #9A6D0F; }
+    .badge-red { background: #FBEAEC; color: #B82837; }
+    .badge-blue { background: #E6F5FA; color: #079FC3; }
+    .badge-orange { background: #FDF1E8; color: #E8792B; }
+
+    /* Stat card accent color overrides */
+    .stat-card[data-accent="blue"] { --stat-accent-color: #079FC3; --stat-icon-bg: #E6F5FA; --stat-icon-color: #079FC3; }
+    .stat-card[data-accent="green"] { --stat-accent-color: #1B7A34; --stat-icon-bg: #E8F5EB; --stat-icon-color: #1B7A34; }
+    .stat-card[data-accent="orange"] { --stat-accent-color: #E8792B; --stat-icon-bg: #FDF1E8; --stat-icon-color: #E8792B; }
+    .stat-card[data-accent="red"] { --stat-accent-color: #B82837; --stat-icon-bg: #FBEAEC; --stat-icon-color: #B82837; }
+
+    /* Tab buttons in cards */
+    .card-tab-bar { display: flex; gap: 4px; margin-bottom: 16px; }
+    .card-tab-btn { padding: 6px 14px; border-radius: var(--borderRadiusMedium); border: 1px solid #DBE0EA; background: #fff; color: #545B6E; font-size: 13px; cursor: pointer; transition: all 0.1s; }
+    .card-tab-btn.active { background: #079FC3; color: #fff; border-color: #079FC3; }
+    .card-tab-btn:hover:not(.active) { background: #EAEDF5; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar { width: 64px; }
+      .sidebar-logo-text, .sidebar-item-text, .sidebar-section-title,
+      .sidebar-profile-info { display: none; }
+      .sidebar-logo { padding: 16px; justify-content: center; }
+      .sidebar-item { padding: 12px; justify-content: center; }
+      .sidebar-profile { padding: 12px; justify-content: center; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .dash-row { flex-direction: column; }
+      .dash-fixed { flex: 1 1 auto; }
+      .form-grid { grid-template-columns: 1fr; }
+      .customer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* DataGrid amount alignment */
+    .cell-right { text-align: right; justify-content: flex-end; }
+    .fluent-datagrid-cell .cell-right,
+    .fluent-datagrid-header-cell .cell-right { text-align: right; }
+
+    /* Card internal spacing */
+    .card-body-padded { padding: 20px; }
+    .card-body-padded-sm { padding: 16px; }
+
+    /* Inline stat for Reports page */
+    .inline-stat { text-align: center; }
+    .inline-stat-value { font-size: 28px; font-weight: 700; font-family: var(--fontFamilyNumeric); color: #2D3039; }
+    .inline-stat-label { font-size: 12px; color: #6B7185; margin-top: 4px; }
+    .inline-stat-change { font-size: 12px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">HSO</div>
+        <div class="sidebar-logo-text">
+          D365 Finance
+          <span>Operations Console</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+          <span class="sidebar-item-icon">&#9632;</span>
+          <span class="sidebar-item-text">Dashboard</span>
+        </a>
+        <a class="sidebar-item" data-page="transactions" onclick="navigateTo('transactions')">
+          <span class="sidebar-item-icon">&#9776;</span>
+          <span class="sidebar-item-text">Transactions</span>
+        </a>
+        <a class="sidebar-item" data-page="customers" onclick="navigateTo('customers')">
+          <span class="sidebar-item-icon">&#9823;</span>
+          <span class="sidebar-item-text">Customers</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-title">Modules</div>
+        <a class="sidebar-item" data-page="journal" onclick="navigateTo('journal')">
+          <span class="sidebar-item-icon">&#9998;</span>
+          <span class="sidebar-item-text">Journal Entry</span>
+        </a>
+        <a class="sidebar-item" data-page="reports" onclick="navigateTo('reports')">
+          <span class="sidebar-item-icon">&#9636;</span>
+          <span class="sidebar-item-text">Reports</span>
+        </a>
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-title">System</div>
+        <a class="sidebar-item" data-page="settings" onclick="navigateTo('settings')">
+          <span class="sidebar-item-icon">&#9881;</span>
+          <span class="sidebar-item-text">Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-profile">
+        <div class="sidebar-profile-avatar">MJ</div>
+        <div class="sidebar-profile-info">
+          <div class="sidebar-profile-name">Maria Jensen</div>
+          <div class="sidebar-profile-role">Finance Controller</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== Main Area ===== -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-breadcrumb">
+          <a href="#" onclick="navigateTo('dashboard'); return false;">Home</a>
+          <span class="separator">/</span>
+          <span class="current" id="breadcrumb-current">Dashboard</span>
+        </div>
+        <div class="top-bar-actions">
+          <button class="top-bar-btn" title="Search">&#128269;</button>
+          <button class="top-bar-btn" title="Notifications" style="position:relative;">
+            &#128276;
+            <span class="badge-dot"></span>
+          </button>
+          <button class="top-bar-btn" title="Help">&#63;</button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <main class="content-area">
+
+        <!-- ==================== PAGE: Dashboard ==================== -->
+        <div class="page active" id="page-dashboard">
+          <!-- Stat Cards Row -->
+          <div class="stats-grid">
+            <!-- Revenue -->
+            <div class="stat-card" data-accent="blue">
+              <div class="stat-card-header">
+                <div class="stat-card-icon">&#36;</div>
+                <div class="stat-card-trend stat-trend-up">&#9650; 12.3%</div>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-value mono">$4,287,651</div>
+                <div class="stat-card-label">Total Revenue (YTD)</div>
+              </div>
+            </div>
+            <!-- Transactions Posted -->
+            <div class="stat-card" data-accent="green">
+              <div class="stat-card-header">
+                <div class="stat-card-icon">&#10003;</div>
+                <div class="stat-card-trend stat-trend-up">&#9650; 8.7%</div>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-value mono">1,842</div>
+                <div class="stat-card-label">Transactions Posted</div>
+              </div>
+            </div>
+            <!-- Pending Approvals -->
+            <div class="stat-card" data-accent="orange">
+              <div class="stat-card-header">
+                <div class="stat-card-icon">&#9203;</div>
+                <div class="stat-card-trend stat-trend-neutral">&#9644; 0%</div>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-value mono">47</div>
+                <div class="stat-card-label">Pending Approvals</div>
+              </div>
+            </div>
+            <!-- Errors -->
+            <div class="stat-card" data-accent="red">
+              <div class="stat-card-header">
+                <div class="stat-card-icon">&#9888;</div>
+                <div class="stat-card-trend stat-trend-down">&#9660; 23.1%</div>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-value mono">12</div>
+                <div class="stat-card-label">Posting Errors</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wide chart + Activity feed -->
+          <div class="dash-row">
+            <div class="dash-wide">
+              <div class="fluent-card fluent-card-filled">
+                <div class="fluent-card-header">
+                  <div class="fluent-card-header-text">
+                    <div class="fluent-card-title">Revenue Trend</div>
+                    <div class="fluent-card-subtitle">Monthly revenue — FY2025</div>
+                  </div>
+                </div>
+                <div class="fluent-card-body">
+                  <div class="card-tab-bar">
+                    <button class="card-tab-btn active">Monthly</button>
+                    <button class="card-tab-btn">Quarterly</button>
+                    <button class="card-tab-btn">YTD</button>
+                  </div>
+                  <div class="chart-placeholder">
+                    Revenue chart — Jan $312K &#8594; Dec $428K (&#9650; 37% growth)
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-fixed">
+              <div class="fluent-card fluent-card-filled" style="height:100%;">
+                <div class="fluent-card-header">
+                  <div class="fluent-card-header-text">
+                    <div class="fluent-card-title">Activity Feed</div>
+                  </div>
+                </div>
+                <div class="fluent-card-body">
+                  <ul class="activity-list">
+                    <li>
+                      <span class="activity-dot dot-green"></span>
+                      <div>
+                        <div>Journal <span class="mono">JV-20250214-042</span> posted by S. Park</div>
+                        <div class="activity-time">2 min ago</div>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="activity-dot dot-blue"></span>
+                      <div>
+                        <div>AP Invoice <span class="mono">INV-8834</span> submitted for approval</div>
+                        <div class="activity-time">15 min ago</div>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="activity-dot dot-orange"></span>
+                      <div>
+                        <div>Intercompany settlement <span class="mono">USMF-DEMF</span> needs review</div>
+                        <div class="activity-time">32 min ago</div>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="activity-dot dot-red"></span>
+                      <div>
+                        <div>Posting error on <span class="mono">JV-20250214-038</span> — unbalanced voucher</div>
+                        <div class="activity-time">1 hr ago</div>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="activity-dot dot-green"></span>
+                      <div>
+                        <div>Bank reconciliation completed for <span class="mono">USMF-BNK-001</span></div>
+                        <div class="activity-time">1.5 hr ago</div>
+                      </div>
+                    </li>
+                    <li>
+                      <span class="activity-dot dot-blue"></span>
+                      <div>
+                        <div>Budget transfer <span class="mono">BT-2025-117</span> approved by M. Jensen</div>
+                        <div class="activity-time">2 hr ago</div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Three equal chart cards -->
+          <div class="dash-row">
+            <div class="dash-third">
+              <div class="fluent-card fluent-card-filled">
+                <div class="fluent-card-header">
+                  <div class="fluent-card-header-text">
+                    <div class="fluent-card-title">AP Aging</div>
+                    <div class="fluent-card-subtitle">Accounts Payable by period</div>
+                  </div>
+                </div>
+                <div class="fluent-card-body">
+                  <div class="chart-placeholder">AP Aging — Current: $1.2M | 30d: $340K | 60d: $89K | 90d+: $12K</div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-third">
+              <div class="fluent-card fluent-card-filled">
+                <div class="fluent-card-header">
+                  <div class="fluent-card-header-text">
+                    <div class="fluent-card-title">AR Aging</div>
+                    <div class="fluent-card-subtitle">Accounts Receivable by period</div>
+                  </div>
+                </div>
+                <div class="fluent-card-body">
+                  <div class="chart-placeholder">AR Aging — Current: $2.1M | 30d: $560K | 60d: $124K | 90d+: $47K</div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-third">
+              <div class="fluent-card fluent-card-filled">
+                <div class="fluent-card-header">
+                  <div class="fluent-card-header-text">
+                    <div class="fluent-card-title">Cash Position</div>
+                    <div class="fluent-card-subtitle">Bank balances across entities</div>
+                  </div>
+                </div>
+                <div class="fluent-card-body">
+                  <div class="chart-placeholder">Cash — USMF: $3.4M | DEMF: EUR 1.8M | GBMF: GBP 920K</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE: Transactions ==================== -->
+        <div class="page" id="page-transactions">
+          <div class="page-header">
+            <div class="page-header-row">
+              <div class="page-header-content">
+                <h1 class="page-title">General Ledger Transactions</h1>
+                <p class="page-description">View and manage posted and pending journal entries across all legal entities.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="fluent-button fluent-button-medium appearance-outline">
+                  <span class="fluent-button-icon">&#128475;</span>
+                  <span class="fluent-button-text">Filter</span>
+                </button>
+                <button class="fluent-button fluent-button-medium appearance-outline">
+                  <span class="fluent-button-icon">&#8615;</span>
+                  <span class="fluent-button-text">Export</span>
+                </button>
+                <button class="fluent-button fluent-button-medium appearance-primary">
+                  <span class="fluent-button-icon">&#43;</span>
+                  <span class="fluent-button-text">New Entry</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fluent-card fluent-card-filled">
+            <div class="card-body-padded">
+              <!-- Toolbar -->
+              <div class="toolbar">
+                <div class="fluent-searchbox style-outline size-medium" style="width: 280px;">
+                  <span class="fluent-searchbox-icon">&#128269;</span>
+                  <input class="fluent-searchbox-input" type="text" placeholder="Search journals...">
+                </div>
+                <span class="fluent-badge fluent-badge-medium appearance-tint badge-blue" style="cursor:pointer;">Entity: All</span>
+                <span class="fluent-badge fluent-badge-medium appearance-tint badge-green" style="cursor:pointer;">Status: All</span>
+                <div class="toolbar-right">
+                  <span style="font-size:13px; color:#6B7185;">Showing 1-12 of 247 entries</span>
+                </div>
+              </div>
+
+              <!-- DataGrid -->
+              <div class="fluent-datagrid">
+                <div class="fluent-datagrid-header">
+                  <div class="fluent-datagrid-row">
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:140px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Journal #</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:80px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Entity</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-medium" style="flex:1;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Description</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:130px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Amount</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:110px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Date</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:100px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Status</span></div></div>
+                  </div>
+                </div>
+                <div class="fluent-datagrid-body" id="transaction-grid-body">
+                  <!-- Rows injected by JS -->
+                </div>
+              </div>
+
+              <!-- Pagination -->
+              <div class="pagination">
+                <span>Showing 1-12 of 247</span>
+                <div class="pagination-buttons">
+                  <button class="pagination-btn">&#171;</button>
+                  <button class="pagination-btn active">1</button>
+                  <button class="pagination-btn">2</button>
+                  <button class="pagination-btn">3</button>
+                  <button class="pagination-btn">&#8230;</button>
+                  <button class="pagination-btn">21</button>
+                  <button class="pagination-btn">&#187;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE: Customers ==================== -->
+        <div class="page" id="page-customers">
+          <div class="page-header">
+            <div class="page-header-row">
+              <div class="page-header-content">
+                <h1 class="page-title">Customer Accounts</h1>
+                <p class="page-description">Manage customer master data, balances, and account status.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="fluent-button fluent-button-medium appearance-outline">
+                  <span class="fluent-button-icon">&#128475;</span>
+                  <span class="fluent-button-text">Filter</span>
+                </button>
+                <button class="fluent-button fluent-button-medium appearance-primary">
+                  <span class="fluent-button-icon">&#43;</span>
+                  <span class="fluent-button-text">New Customer</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="customer-grid" id="customer-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- ==================== PAGE: Journal Entry ==================== -->
+        <div class="page" id="page-journal">
+          <div class="page-header">
+            <div class="page-header-row">
+              <div class="page-header-content">
+                <h1 class="page-title">Journal Entry</h1>
+                <p class="page-description">Create and post general ledger journal vouchers.</p>
+              </div>
+              <div class="page-header-actions">
+                <button class="fluent-button fluent-button-medium appearance-outline">
+                  <span class="fluent-button-text">Save Draft</span>
+                </button>
+                <button class="fluent-button fluent-button-medium appearance-primary">
+                  <span class="fluent-button-text">Post Journal</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fluent-card fluent-card-filled">
+            <div class="card-body-padded">
+              <div class="form-section-title">Header Details</div>
+              <div class="form-grid">
+                <div class="fluent-field">
+                  <label class="fluent-label">Journal Name</label>
+                  <div class="fluent-input-wrapper style-outline size-medium">
+                    <input class="fluent-input" type="text" value="General Journal">
+                  </div>
+                </div>
+                <div class="fluent-field">
+                  <label class="fluent-label">Journal Number</label>
+                  <div class="fluent-input-wrapper style-outline size-medium">
+                    <input class="fluent-input mono" type="text" value="JV-20250214-043" readonly>
+                  </div>
+                </div>
+                <div class="fluent-field">
+                  <label class="fluent-label">Legal Entity</label>
+                  <div class="fluent-dropdown size-medium appearance-outline">
+                    <button class="fluent-dropdown-button">
+                      <span class="fluent-dropdown-text">USMF — Contoso Entertainment US</span>
+                      <span class="fluent-dropdown-chevron">&#9662;</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="fluent-field">
+                  <label class="fluent-label">Posting Date</label>
+                  <div class="fluent-input-wrapper style-outline size-medium">
+                    <input class="fluent-input" type="date" value="2025-02-14">
+                  </div>
+                </div>
+                <div class="fluent-field full-width">
+                  <label class="fluent-label">Description</label>
+                  <div class="fluent-textarea-wrapper style-outline">
+                    <textarea class="fluent-textarea" rows="2">Month-end accrual entries — February 2025</textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section-title">Voucher Lines</div>
+              <div class="fluent-datagrid">
+                <div class="fluent-datagrid-header">
+                  <div class="fluent-datagrid-row">
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:60px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Line</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:140px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Account</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-medium" style="flex:1;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Description</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:120px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Debit</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:120px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Credit</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:120px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Department</span></div></div>
+                  </div>
+                </div>
+                <div class="fluent-datagrid-body" id="journal-lines-body">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+
+              <div class="form-summary">
+                <div class="form-summary-item">
+                  <span class="form-summary-label">Total Debit</span>
+                  <span class="form-summary-value" id="total-debit">$45,250.00</span>
+                </div>
+                <div class="form-summary-item">
+                  <span class="form-summary-label">Total Credit</span>
+                  <span class="form-summary-value" id="total-credit">$45,250.00</span>
+                </div>
+                <div>
+                  <span class="fluent-badge fluent-badge-medium appearance-filled badge-green">Balanced &#10003;</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PAGE: Reports ==================== -->
+        <div class="page" id="page-reports">
+          <div class="page-header">
+            <div class="page-header-row">
+              <div class="page-header-content">
+                <h1 class="page-title">Financial Reports</h1>
+                <p class="page-description">Access standard and custom financial reports for all legal entities.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Stats -->
+          <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="stat-card" data-accent="blue">
+              <div class="stat-card-header">
+                <div class="stat-card-icon">&#36;</div>
+                <div class="stat-card-trend stat-trend-up">&#9650; 14.2%</div>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-value mono">$3,892,410</div>
+                <div class="stat-card-label">Net Revenue</div>
+              </div>
+            </div>
+            <div class="stat-card" data-accent="green">
+              <div class="stat-card-header">
+                <div class="stat-card-icon">%</div>
+                <div class="stat-card-trend stat-trend-up">&#9650; 2.1pp</div>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-value mono">42.8%</div>
+                <div class="stat-card-label">Gross Margin</div>
+              </div>
+            </div>
+            <div class="stat-card" data-accent="orange">
+              <div class="stat-card-header">
+                <div class="stat-card-icon">&#9201;</div>
+                <div class="stat-card-trend stat-trend-down">&#9660; 3 days</div>
+              </div>
+              <div class="stat-card-body">
+                <div class="stat-card-value mono">34</div>
+                <div class="stat-card-label">Days Sales Outstanding</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trial Balance card -->
+          <div class="fluent-card fluent-card-filled" style="margin-bottom:20px;">
+            <div class="fluent-card-header">
+              <div class="fluent-card-header-text">
+                <div class="fluent-card-title">Trial Balance</div>
+                <div class="fluent-card-subtitle">USMF — Period 2, FY2025</div>
+              </div>
+              <div class="fluent-card-header-action">
+                <div class="card-tab-bar" style="margin:0;">
+                  <button class="card-tab-btn active">Summary</button>
+                  <button class="card-tab-btn">Detail</button>
+                </div>
+              </div>
+            </div>
+            <div class="fluent-card-body">
+              <div class="fluent-datagrid">
+                <div class="fluent-datagrid-header">
+                  <div class="fluent-datagrid-row">
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:120px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Account</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-medium" style="flex:1;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Description</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:140px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Debit</span></div></div>
+                    <div class="fluent-datagrid-header-cell fluent-datagrid-cell-small" style="width:140px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-datagrid-header-cell-text">Credit</span></div></div>
+                  </div>
+                </div>
+                <div class="fluent-datagrid-body" id="trial-balance-body">
+                  <!-- Injected by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Report cards grid -->
+          <h2 style="font-size:18px; font-weight:600; color:#2D3039; margin-bottom:16px;">Available Reports</h2>
+          <div class="report-grid" id="report-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- ==================== PAGE: Settings ==================== -->
+        <div class="page" id="page-settings">
+          <div class="page-header">
+            <div class="page-header-row">
+              <div class="page-header-content">
+                <h1 class="page-title">Settings</h1>
+                <p class="page-description">Configure application preferences and default values.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Left: Toggles -->
+            <div class="fluent-card fluent-card-filled">
+              <div class="fluent-card-header">
+                <div class="fluent-card-header-text">
+                  <div class="fluent-card-title">Preferences</div>
+                </div>
+              </div>
+              <div class="fluent-card-body" style="padding: 0 20px 20px;">
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <div class="settings-row-label">Dark Mode</div>
+                    <div class="settings-row-desc">Use dark color scheme across the application</div>
+                  </div>
+                  <div class="fluent-switch-wrapper">
+                    <div class="fluent-switch">
+                      <div class="fluent-switch-track"><div class="fluent-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <div class="settings-row-label">Compact Mode</div>
+                    <div class="settings-row-desc">Reduce spacing and padding for denser layouts</div>
+                  </div>
+                  <div class="fluent-switch-wrapper">
+                    <div class="fluent-switch">
+                      <div class="fluent-switch-track"><div class="fluent-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <div class="settings-row-label">Email Notifications</div>
+                    <div class="settings-row-desc">Receive email alerts for approvals and errors</div>
+                  </div>
+                  <div class="fluent-switch-wrapper">
+                    <div class="fluent-switch checked">
+                      <div class="fluent-switch-track"><div class="fluent-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <div class="settings-row-label">Auto-Post Journals</div>
+                    <div class="settings-row-desc">Automatically post approved journals at batch time</div>
+                  </div>
+                  <div class="fluent-switch-wrapper">
+                    <div class="fluent-switch checked">
+                      <div class="fluent-switch-track"><div class="fluent-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <div class="settings-row-label">Show Financial Dimensions</div>
+                    <div class="settings-row-desc">Display dimension columns in transaction grids</div>
+                  </div>
+                  <div class="fluent-switch-wrapper">
+                    <div class="fluent-switch checked">
+                      <div class="fluent-switch-track"><div class="fluent-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <div class="settings-row-text">
+                    <div class="settings-row-label">Currency Conversion Alerts</div>
+                    <div class="settings-row-desc">Warn when exchange rate variance exceeds threshold</div>
+                  </div>
+                  <div class="fluent-switch-wrapper">
+                    <div class="fluent-switch">
+                      <div class="fluent-switch-track"><div class="fluent-switch-thumb"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Form defaults -->
+            <div class="fluent-card fluent-card-filled">
+              <div class="fluent-card-header">
+                <div class="fluent-card-header-text">
+                  <div class="fluent-card-title">Default Values</div>
+                </div>
+              </div>
+              <div class="fluent-card-body" style="padding: 0 20px 20px;">
+                <div class="form-grid" style="grid-template-columns: 1fr;">
+                  <div class="fluent-field">
+                    <label class="fluent-label">Default Legal Entity</label>
+                    <div class="fluent-dropdown size-medium appearance-outline">
+                      <button class="fluent-dropdown-button">
+                        <span class="fluent-dropdown-text">USMF — Contoso Entertainment US</span>
+                        <span class="fluent-dropdown-chevron">&#9662;</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="fluent-field">
+                    <label class="fluent-label">Default Journal Name</label>
+                    <div class="fluent-dropdown size-medium appearance-outline">
+                      <button class="fluent-dropdown-button">
+                        <span class="fluent-dropdown-text">General Journal</span>
+                        <span class="fluent-dropdown-chevron">&#9662;</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="fluent-field">
+                    <label class="fluent-label">Default Department</label>
+                    <div class="fluent-dropdown size-medium appearance-outline">
+                      <button class="fluent-dropdown-button">
+                        <span class="fluent-dropdown-text">022 — Finance</span>
+                        <span class="fluent-dropdown-chevron">&#9662;</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="fluent-field">
+                    <label class="fluent-label">Number Sequence</label>
+                    <div class="fluent-input-wrapper style-outline size-medium">
+                      <input class="fluent-input mono" type="text" value="JV-########">
+                    </div>
+                  </div>
+                  <div class="fluent-field">
+                    <label class="fluent-label">Grid Page Size</label>
+                    <div class="fluent-dropdown size-medium appearance-outline">
+                      <button class="fluent-dropdown-button">
+                        <span class="fluent-dropdown-text">50 rows</span>
+                        <span class="fluent-dropdown-chevron">&#9662;</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="fluent-field">
+                    <label class="fluent-label">Date Format</label>
+                    <div class="fluent-dropdown size-medium appearance-outline">
+                      <button class="fluent-dropdown-button">
+                        <span class="fluent-dropdown-text">MM/DD/YYYY</span>
+                        <span class="fluent-dropdown-chevron">&#9662;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // ===== Page Navigation =====
+    const pageNames = {
+      dashboard: 'Dashboard',
+      transactions: 'General Ledger Transactions',
+      customers: 'Customer Accounts',
+      journal: 'Journal Entry',
+      reports: 'Financial Reports',
+      settings: 'Settings'
+    };
+
+    function navigateTo(page) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Show target
+      document.getElementById('page-' + page).classList.add('active');
+      // Update sidebar
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.page === page);
+      });
+      // Update breadcrumb
+      document.getElementById('breadcrumb-current').textContent = pageNames[page] || page;
+    }
+
+    // ===== Populate Transaction Grid =====
+    const transactions = [
+      { id: 'JV-20250214-042', entity: 'USMF', desc: 'Month-end revenue accrual', amount: '$128,450.00', date: '02/14/2025', status: 'Posted', statusClass: 'badge-green' },
+      { id: 'JV-20250214-041', entity: 'USMF', desc: 'AP vendor payment batch — wire transfers', amount: '$87,320.50', date: '02/14/2025', status: 'Posted', statusClass: 'badge-green' },
+      { id: 'JV-20250214-040', entity: 'DEMF', desc: 'Intercompany settlement DEMF-USMF Q1', amount: 'EUR 245,100.00', date: '02/14/2025', status: 'Pending', statusClass: 'badge-yellow' },
+      { id: 'JV-20250214-039', entity: 'GBMF', desc: 'Fixed asset depreciation — February', amount: 'GBP 34,200.00', date: '02/14/2025', status: 'Reviewing', statusClass: 'badge-blue' },
+      { id: 'JV-20250214-038', entity: 'USMF', desc: 'Payroll expense allocation', amount: '$456,780.00', date: '02/14/2025', status: 'Error', statusClass: 'badge-red' },
+      { id: 'JV-20250213-037', entity: 'USMF', desc: 'Customer payment application — batch 12', amount: '$62,150.25', date: '02/13/2025', status: 'Posted', statusClass: 'badge-green' },
+      { id: 'JV-20250213-036', entity: 'DEMF', desc: 'Inventory revaluation — raw materials', amount: 'EUR 18,930.00', date: '02/13/2025', status: 'Posted', statusClass: 'badge-green' },
+      { id: 'JV-20250213-035', entity: 'USMF', desc: 'Prepaid expense amortization', amount: '$12,500.00', date: '02/13/2025', status: 'Pending', statusClass: 'badge-yellow' },
+      { id: 'JV-20250213-034', entity: 'GBMF', desc: 'Bank reconciliation adjustments', amount: 'GBP 7,840.00', date: '02/13/2025', status: 'Posted', statusClass: 'badge-green' },
+      { id: 'JV-20250212-033', entity: 'USMF', desc: 'Budget transfer — Marketing to R&D', amount: '$95,000.00', date: '02/12/2025', status: 'Posted', statusClass: 'badge-green' },
+      { id: 'JV-20250212-032', entity: 'DEMF', desc: 'Foreign currency revaluation — EUR/USD', amount: 'EUR 342,100.00', date: '02/12/2025', status: 'Reviewing', statusClass: 'badge-blue' },
+      { id: 'JV-20250212-031', entity: 'USMF', desc: 'Lease liability adjustment — IFRS 16', amount: '$28,900.00', date: '02/12/2025', status: 'Pending', statusClass: 'badge-yellow' },
+    ];
+
+    const txBody = document.getElementById('transaction-grid-body');
+    transactions.forEach(tx => {
+      txBody.innerHTML += `
+        <div class="fluent-datagrid-row">
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:140px;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${tx.id}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:80px;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${tx.entity}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-medium" style="flex:1;"><div class="fluent-datagrid-cell-content-container">${tx.desc}</div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:130px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${tx.amount}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:110px;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${tx.date}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:100px;"><div class="fluent-datagrid-cell-content-container"><span class="fluent-badge fluent-badge-small appearance-filled ${tx.statusClass}">${tx.status}</span></div></div>
+        </div>`;
+    });
+
+    // ===== Populate Customer Grid =====
+    const customers = [
+      { initials: 'AT', name: 'Alpine Trading Co.', id: 'CUST-10042', location: 'Denver, CO', balance: '$284,120.50', status: 'Active', statusClass: 'badge-green', color: '#079FC3' },
+      { initials: 'NE', name: 'Northwind Electronics', id: 'CUST-10078', location: 'Seattle, WA', balance: '$156,830.00', status: 'Active', statusClass: 'badge-green', color: '#1B7A34' },
+      { initials: 'GS', name: 'Global Systems Ltd.', id: 'CUST-10103', location: 'London, UK', balance: 'GBP 92,450.00', status: 'Active', statusClass: 'badge-green', color: '#068AAB' },
+      { initials: 'PF', name: 'Pacific Freight Inc.', id: 'CUST-10115', location: 'San Francisco, CA', balance: '$78,200.75', status: 'On Hold', statusClass: 'badge-yellow', color: '#9A6D0F' },
+      { initials: 'EM', name: 'Europa Manufacturing', id: 'CUST-10129', location: 'Munich, DE', balance: 'EUR 341,600.00', status: 'Active', statusClass: 'badge-green', color: '#057693' },
+      { initials: 'SC', name: 'Stellar Consulting', id: 'CUST-10147', location: 'New York, NY', balance: '$45,900.00', status: 'Active', statusClass: 'badge-green', color: '#079FC3' },
+      { initials: 'MR', name: 'Meridian Resources', id: 'CUST-10158', location: 'Houston, TX', balance: '$512,780.25', status: 'Active', statusClass: 'badge-green', color: '#1B7A34' },
+      { initials: 'VT', name: 'Vertex Technologies', id: 'CUST-10162', location: 'Austin, TX', balance: '$23,100.00', status: 'Inactive', statusClass: 'badge-red', color: '#B82837' },
+      { initials: 'CF', name: 'Cascade Foods LLC', id: 'CUST-10175', location: 'Portland, OR', balance: '$167,430.50', status: 'Active', statusClass: 'badge-green', color: '#068AAB' },
+    ];
+
+    const custGrid = document.getElementById('customer-grid');
+    customers.forEach(c => {
+      custGrid.innerHTML += `
+        <div class="fluent-card fluent-card-filled fluent-card-selectable">
+          <div class="fluent-card-body">
+            <div class="customer-row">
+              <div class="customer-avatar" style="background:${c.color};">${c.initials}</div>
+              <div class="customer-info">
+                <div class="customer-name">${c.name}</div>
+                <div class="customer-id">${c.id}</div>
+                <div class="customer-detail">${c.location}</div>
+                <div class="customer-detail" style="margin-top:8px;">
+                  Balance: <span class="customer-balance">${c.balance}</span>
+                  <span class="fluent-badge fluent-badge-small appearance-filled ${c.statusClass}" style="margin-left:8px;">${c.status}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    // ===== Populate Journal Lines =====
+    const journalLines = [
+      { line: 1, account: '6010-001', desc: 'Salary expense — February', debit: '$32,000.00', credit: '', dept: '022 — Finance' },
+      { line: 2, account: '6020-001', desc: 'Benefits expense — February', debit: '$8,250.00', credit: '', dept: '022 — Finance' },
+      { line: 3, account: '6030-002', desc: 'Office rent accrual', debit: '$5,000.00', credit: '', dept: '010 — Admin' },
+      { line: 4, account: '2110-001', desc: 'Accrued salaries payable', debit: '', credit: '$32,000.00', dept: '022 — Finance' },
+      { line: 5, account: '2120-001', desc: 'Accrued benefits payable', debit: '', credit: '$8,250.00', dept: '022 — Finance' },
+      { line: 6, account: '2130-001', desc: 'Accrued rent payable', debit: '', credit: '$5,000.00', dept: '010 — Admin' },
+    ];
+
+    const jBody = document.getElementById('journal-lines-body');
+    journalLines.forEach(l => {
+      jBody.innerHTML += `
+        <div class="fluent-datagrid-row">
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:60px;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${l.line}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:140px;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${l.account}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-medium" style="flex:1;"><div class="fluent-datagrid-cell-content-container">${l.desc}</div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:120px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${l.debit}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:120px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${l.credit}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:120px;"><div class="fluent-datagrid-cell-content-container">${l.dept}</div></div>
+        </div>`;
+    });
+
+    // ===== Populate Trial Balance =====
+    const trialBalanceRows = [
+      { account: '1010-001', desc: 'Cash and bank accounts', debit: '$3,412,500.00', credit: '' },
+      { account: '1200-001', desc: 'Accounts receivable', debit: '$2,831,200.00', credit: '' },
+      { account: '1400-001', desc: 'Inventory — finished goods', debit: '$1,245,800.00', credit: '' },
+      { account: '1500-001', desc: 'Prepaid expenses', debit: '$187,600.00', credit: '' },
+      { account: '1700-001', desc: 'Fixed assets (net)', debit: '$4,920,000.00', credit: '' },
+      { account: '2010-001', desc: 'Accounts payable', debit: '', credit: '$1,641,300.00' },
+      { account: '2100-001', desc: 'Accrued liabilities', debit: '', credit: '$892,400.00' },
+      { account: '2500-001', desc: 'Long-term debt', debit: '', credit: '$3,200,000.00' },
+      { account: '3000-001', desc: 'Retained earnings', debit: '', credit: '$5,142,800.00' },
+      { account: '4010-001', desc: 'Revenue — products', debit: '', credit: '$3,892,410.00' },
+      { account: '6010-001', desc: 'Operating expenses', debit: '$2,171,810.00', credit: '' },
+    ];
+
+    const tbBody = document.getElementById('trial-balance-body');
+    trialBalanceRows.forEach(r => {
+      tbBody.innerHTML += `
+        <div class="fluent-datagrid-row">
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:120px;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${r.account}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-medium" style="flex:1;"><div class="fluent-datagrid-cell-content-container">${r.desc}</div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:140px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${r.debit}</span></div></div>
+          <div class="fluent-datagrid-cell fluent-datagrid-cell-small" style="width:140px;text-align:right;"><div class="fluent-datagrid-cell-content-container"><span class="mono">${r.credit}</span></div></div>
+        </div>`;
+    });
+
+    // ===== Populate Report Cards =====
+    const reports = [
+      { name: 'Trial Balance', desc: 'Summary and detailed trial balance by account', icon: '&#9776;', bg: '#E6F5FA', color: '#079FC3' },
+      { name: 'Income Statement', desc: 'Revenue and expense summary for the period', icon: '&#36;', bg: '#E8F5EB', color: '#1B7A34' },
+      { name: 'Balance Sheet', desc: 'Assets, liabilities, and equity at period end', icon: '&#9878;', bg: '#E6F5FA', color: '#068AAB' },
+      { name: 'Cash Flow', desc: 'Operating, investing, and financing activities', icon: '&#8644;', bg: '#E6F5FA', color: '#057693' },
+      { name: 'AP Aging', desc: 'Accounts payable by aging bucket', icon: '&#9201;', bg: '#FBEAEC', color: '#B82837' },
+      { name: 'AR Aging', desc: 'Accounts receivable by aging bucket', icon: '&#9203;', bg: '#FDF5E3', color: '#9A6D0F' },
+      { name: 'Budget vs Actual', desc: 'Variance analysis by department and account', icon: '&#8800;', bg: '#FDF1E8', color: '#E8792B' },
+      { name: 'Consolidation', desc: 'Multi-entity consolidated financial statements', icon: '&#8853;', bg: '#E6F5FA', color: '#079FC3' },
+    ];
+
+    const reportGrid = document.getElementById('report-grid');
+    reports.forEach(r => {
+      reportGrid.innerHTML += `
+        <div class="fluent-card fluent-card-filled fluent-card-selectable" style="cursor:pointer;">
+          <div class="fluent-card-body" style="padding:20px;">
+            <div class="report-card-icon" style="background:${r.bg}; color:${r.color};">${r.icon}</div>
+            <div style="font-weight:600; font-size:15px; color:#2D3039; margin-bottom:4px;">${r.name}</div>
+            <div style="font-size:13px; color:#6B7185;">${r.desc}</div>
+          </div>
+        </div>`;
+    });
+
+    // ===== Switch Toggle Interaction =====
+    document.querySelectorAll('.fluent-switch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        sw.classList.toggle('checked');
+      });
+    });
+  </script>
+</body>
+</html>
